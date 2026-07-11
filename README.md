@@ -37,6 +37,8 @@ Three scripts, run in order, each consuming the previous one's output:
 
 `inventory_common.py` holds the shared data model and file paths used by all three scripts.
 
+> **Example Results** : [sample_results.xlsx](./sample_results.xlsx) 
+
 ## Setup
 
 ### 1. Get the code
