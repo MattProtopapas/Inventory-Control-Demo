@@ -80,7 +80,8 @@ def analyze(items: list[InventoryItem]) -> list[dict]:
                 "max_level": round(max_level),
                 "current_stock": item.current_stock,
                 "reorder_now": reorder_now,
-                "recommended_order_qty": round(eoq) if reorder_now else 0,
+                # order up to Max: the EOQ alone can leave a SKU that is far below Min still below it
+                "recommended_order_qty": round(max_level) - item.current_stock if reorder_now else 0,
             }
         )
 
